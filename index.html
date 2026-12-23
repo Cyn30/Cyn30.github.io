@@ -3,291 +3,503 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yunuo Chen Portfolio</title>
-<meta name="description" content="Yunuo Chen: game design and gameplay programming portfolio.">
+<title>Yunuo Chen · Game Design &amp; Gameplay Programming</title>
+<meta name="description" content="Level design, puzzles and gameplay programming by Yunuo Chen, a University of Washington Computer Science student working in Unity and Godot.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#fbfbfd;--tile:#f5f5f7;--ink:#1d1d1f;--mute:#6e6e73;--soft:#86868b;--line:#d2d2d7;
-  --blue:#0071e3;--blue-d:#2997ff;--new:#bf4800;
-  --black:#000;--night:#161617;--line-d:#424245;--paper-d:#f5f5f7;
+  --bg:#fbfbfd;
+  --tile:#f5f5f7;
+  --ink:#1d1d1f;
+  --mute:#626267;
+  --soft:#737379;
+  --line:#d2d2d7;
+  --blue:#0071e3;
+  --accent:#b84600;
   --ease:cubic-bezier(.28,.11,.32,1);
+  --cut:28px;
   color-scheme:light;
 }
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:56px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Instrument Sans",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.012em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:54px}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:17px/1.5 "Instrument Sans",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  letter-spacing:-.012em;
+  -webkit-font-smoothing:antialiased;
+}
 a{color:inherit;text-decoration:none}
-h1,h2,h3{font-weight:600;margin:0;text-wrap:balance}
-h1{font-size:clamp(72px,13vw,176px);line-height:.92;letter-spacing:-.045em}
-h2{font-size:clamp(52px,8vw,112px);line-height:.95;letter-spacing:-.04em}
-h3{font-size:clamp(24px,2.4vw,30px);line-height:1.15;letter-spacing:-.02em}
-p{margin:0}
-.lab{display:block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
-.lab.acc{color:var(--new)}
-.dark .lab.acc{color:#ff9f0a}
-.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(4vw,20px)}
-
-/* shape language: notched corners */
-:root{--cut:28px}
+a:focus-visible,button:focus-visible{outline:3px solid #2997ff;outline-offset:5px}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+h1,h2,h3{font-weight:600;text-wrap:balance}
+h1{font-size:clamp(94px,11.4vw,160px);line-height:.9;letter-spacing:-.055em}
+h2{font-size:clamp(60px,7vw,100px);line-height:1;letter-spacing:-.048em}
+h3{font-size:clamp(24px,2.1vw,30px);line-height:1.13;letter-spacing:-.028em}
+p{color:var(--mute);text-wrap:pretty}
+strong{font-weight:600;color:var(--ink)}
+.lab{font-size:12px;line-height:1.45;font-weight:600;letter-spacing:.085em;text-transform:uppercase;color:var(--soft)}
+.acc{color:var(--accent)}
+.wrap{max-width:1280px;margin-inline:auto;padding-inline:clamp(24px,5vw,68px)}
 .notch{clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)))}
+.dark{--ink:#f5f5f7;--mute:#b0b0b6;--soft:#a4a4ab;--line:#39393c;--accent:#ffa229;background:#070708;color:var(--ink)}
+.text-link{display:inline-flex;gap:.45em;align-items:center;font-size:15px;line-height:1.5;font-weight:600}
+.text-link svg{width:13px;height:13px;transition:transform .45s var(--ease)}
+.text-link:hover svg,.text-link:focus-visible svg{transform:translate(2px,-2px)}
+.symbols{position:absolute;width:0;height:0;overflow:hidden}
 
-/* nav */
-nav{position:sticky;top:0;z-index:20;background:rgba(251,251,253,.8);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
-nav .wrap{height:52px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-nav b{font-size:17px;font-weight:600;letter-spacing:-.02em}
-nav .links{display:flex;gap:clamp(16px,3vw,36px)}
-nav .links a{font-size:13px;font-weight:500;padding:16px 0;position:relative;opacity:.75;transition:opacity .4s var(--ease)}
+/* Navigation */
+nav{position:sticky;top:0;z-index:20;background:rgba(251,251,253,.85);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
+nav .wrap,.topline,.meta,footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav .wrap{height:54px}
+.brand{font-size:17px;font-weight:600;letter-spacing:-.025em}
+nav .links{display:flex;gap:clamp(17px,3vw,36px)}
+nav .links a{font-size:14px;font-weight:500;padding:16px 0;position:relative;opacity:.78;transition:opacity .4s var(--ease)}
 nav .links a::after{content:"";position:absolute;left:0;right:0;bottom:12px;height:1.5px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
 nav .links a:hover{opacity:1}
 nav .links a:hover::after{transform:scaleX(1)}
 
-/* buttons: notched, fill slides in */
+/* Cut corners and sliding button fills */
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:30px}
-.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;background:var(--blue);color:#fff;font-size:16px;font-weight:600;letter-spacing:-.01em;clip-path:polygon(0 0,100% 0,100% calc(100% - 13px),calc(100% - 13px) 100%,0 100%);position:relative;overflow:hidden;isolation:isolate;transition:color .5s var(--ease)}
-.btn::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateX(-101%);transition:transform .6s var(--ease);z-index:-1}
-.btn:hover::before,.btn:focus-visible::before{transform:none}
-.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
-.btn.ghost:hover{color:#fff}
-.dark .btn.ghost{color:var(--paper-d);box-shadow:inset 0 0 0 1.5px var(--paper-d)}
-.dark .btn.ghost::before{background:var(--paper-d)}
-.dark .btn.ghost:hover{color:var(--ink)}
-.btn:focus-visible{outline:3px solid rgba(0,125,250,.6);outline-offset:3px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;
+  background:var(--blue);color:#fff;font-size:16px;font-weight:600;letter-spacing:-.01em;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 13px),calc(100% - 13px) 100%,0 100%);
+  position:relative;isolation:isolate;transition:color .45s var(--ease);
+}
+.btn::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateX(-101%);transition:transform .55s var(--ease);z-index:-1}
+a:is(:hover,:focus-visible) .btn::before,.btn:is(:hover,:focus-visible)::before{transform:none}
+.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.ghost::after{content:"";position:absolute;right:0;bottom:0;width:19px;height:1.5px;background:var(--ink);transform-origin:right bottom;transform:translateY(-13px) rotate(-45deg)}
+a:is(:hover,:focus-visible) .ghost,.ghost:is(:hover,:focus-visible){color:var(--bg)}
+.dark .btn:is(:hover,:focus-visible){color:#070708}
+.btn:focus-visible{outline:0;box-shadow:inset 0 0 0 3px #2997ff}
+.watch,.poster{position:relative;display:inline-flex}
+.peek{position:absolute;right:15%;bottom:calc(100% - 5px);width:35px;height:31px;overflow:hidden;pointer-events:none}
+.peek svg{width:100%;height:100%;display:block;transform-origin:50% 90%;transform:translateY(108%) rotate(-12deg);transition:transform .46s var(--ease)}
+@media(hover:hover){
+  a:hover>.peek svg{transform:none;transition:transform .74s cubic-bezier(.2,.82,.22,1.12) .08s}
+}
+a:focus-visible>.peek svg{transform:none}
+.poster .peek{width:43px;height:38px;right:9%;bottom:calc(100% - 6px)}
 
-/* hero */
-.hero{padding:clamp(48px,7vw,96px) 0 0}
-.topline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;padding-bottom:14px;border-bottom:1px solid var(--ink)}
-.hero h1{margin-top:clamp(20px,3vw,32px)}
-.hero h1 span{display:block}
-.hero h1 .g{color:var(--soft)}
-.hero .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,4vw,60px);align-items:end;margin-top:clamp(28px,4vw,44px)}
-.hero .row p{font-size:clamp(19px,1.8vw,22px);line-height:1.45;color:var(--mute);max-width:32ch}
-.hero .row p b{color:var(--ink);font-weight:600}
-.frame{position:relative;background:#0b0b0d}
-.frame svg{display:block;width:100%;height:auto}
-.frame .lab{position:absolute;left:20px;top:16px;color:#86868b}
+/* Introduction */
+.hero{padding-block:clamp(40px,5vw,76px) clamp(70px,8vw,112px)}
+.topline{padding-bottom:14px;border-bottom:1px solid var(--ink)}
+.hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(32px,4.2vw,68px);align-items:center;margin-top:clamp(35px,4vw,58px)}
+.hero-copy{container-type:inline-size}
+h1 span{display:block;color:#86868b}
+.student{font-weight:600;line-height:1.32;font-size:clamp(16px,3.68cqw,20px);letter-spacing:-.026em;color:var(--ink);margin-top:32px}
+.short-school{display:none}
+@container (max-width:440px){
+  .student{font-size:clamp(14px,5cqw,19px)}
+  .long-school{display:none}
+  .short-school{display:inline}
+}
+.intro{font:400 clamp(17px,1.4vw,19px)/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;letter-spacing:-.013em;max-width:46ch;margin-top:12px}
+.frame{position:relative;display:block;background:#0b0b0d}
+.frame>svg{display:block;width:100%;height:auto}
+.frame .lab{position:absolute;z-index:1;left:6%;top:7%;color:#c6c6ca;font-size:clamp(10px,1vw,12px)}
+.shine{animation:glint 6s var(--ease) infinite}
+@keyframes glint{0%,10%{transform:translateX(-150px) skewX(-12deg)}68%,100%{transform:translateX(350px) skewX(-12deg)}}
 
-/* bands */
-.band{padding:clamp(80px,11vw,140px) 0}
-.tileband{background:var(--tile)}
-.dark{background:var(--black);color:var(--paper-d)}
-.head{padding-bottom:clamp(26px,3vw,36px);border-bottom:1px solid currentColor;display:grid;gap:16px}
-.head p{font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:var(--mute);max-width:46ch}
-.dark .head p{color:#a1a1a6}
-.head p b{color:var(--ink);font-weight:600}
-.dark .head p b{color:var(--paper-d)}
-.soon{display:inline-flex;align-items:center;gap:8px;margin-left:14px;vertical-align:.55em;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--new);padding:6px 12px;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%)}
-.soon::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:blink 1.8s ease-in-out infinite}
-@keyframes blink{50%{opacity:.3}}
+/* Selected work */
+.band{padding-block:clamp(78px,8vw,120px)}
+.meta{flex-wrap:wrap;gap:6px 18px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:24px 44px;align-items:center;margin-block:clamp(32px,4vw,54px)}
+.head p{font-size:clamp(19px,1.65vw,22px);line-height:1.45;letter-spacing:-.018em;max-width:46ch}
+.poster{display:block}
+.film{--cut:40px;display:block;position:relative;background:#111713;aspect-ratio:16/9;overflow:hidden;isolation:isolate}
+.film img,.art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.5s var(--ease)}
+.poster:is(:hover,:focus-visible) img,.art:hover img{transform:scale(1.035)}
+.shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent 44%)}
+.play{position:absolute;left:clamp(20px,3.4vw,44px);bottom:clamp(22px,3.4vw,40px);display:flex;align-items:center;gap:18px;color:#fff}
+.play i{width:clamp(52px,5vw,74px);aspect-ratio:1;background:rgba(255,255,255,.94);display:grid;place-items:center;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%);transition:transform .5s var(--ease)}
+.poster:hover .play i{transform:scale(1.06)}
+.play i::after{content:"";border-left:16px solid #1d1d1f;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.play b{display:block;font-size:clamp(21px,2.4vw,30px);font-weight:600;letter-spacing:-.025em}
+.play small{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#b8b8bc}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(36px,4vw,54px);border-top:1px solid var(--line)}
+.feat{padding:32px clamp(22px,2.5vw,40px) 0}
+.feat:first-child{padding-left:0}
+.feat:last-child{padding-right:0}
+.feat+.feat{border-left:1px solid var(--line)}
+.feat h3,.story h3{margin-block:12px}
+.feat p,.story p,.jam p{line-height:1.55}
 
-/* video poster */
-.poster{--cut:40px;display:block;position:relative;margin-top:clamp(40px,6vw,64px);aspect-ratio:16/9;background:#050506;overflow:hidden;isolation:isolate}
-.poster img,.poster svg.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
-.poster:hover img,.poster:hover svg.bg{transform:scale(1.03)}
-.poster .shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.65),rgba(0,0,0,0) 55%)}
-.poster .play{position:absolute;left:clamp(22px,3.4vw,44px);bottom:clamp(22px,3.4vw,40px);display:flex;align-items:center;gap:18px;color:#fff}
-.poster .play i{width:clamp(60px,6.5vw,80px);aspect-ratio:1;background:rgba(255,255,255,.92);display:grid;place-items:center;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%);transition:transform .5s var(--ease),background .4s var(--ease)}
-.poster:hover .play i{transform:scale(1.06);background:#fff}
-.poster .play i::after{content:"";border-left:19px solid #1d1d1f;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
-.poster .play b{display:block;font-size:clamp(22px,2.6vw,32px);font-weight:600;letter-spacing:-.025em}
-.poster .play small{display:block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-top:4px}
+/* Studio work */
+#tippy{background:var(--tile)}
+.studio{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.studio .text-link{padding-right:14px;border-right:1px solid var(--line)}
+#tippy h2{font-size:clamp(54px,6.6vw,92px)}
+.release{display:flex;align-items:center;gap:8px;margin-top:18px;color:var(--accent)}
+.release::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.art{display:block;aspect-ratio:16/9;overflow:hidden;background:#162138;--cut:40px}
+.art[hidden]{display:none}
+.art[hidden]+figcaption span{display:none}
+figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:13px;font-size:14px;color:var(--mute)}
+.stories{display:grid;grid-template-columns:repeat(2,1fr);margin-top:42px}
+.story{border-top:1px solid var(--line);padding-block:34px}
+.story:first-child{padding-right:clamp(28px,4vw,56px)}
+.story:nth-child(2){border-left:1px solid var(--line);padding-left:clamp(28px,4vw,56px)}
+.story p{max-width:49ch}
+.feedback{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;padding:38px 0 0}
+.receipt{margin:auto;display:block;width:min(100%,385px);height:auto}
+.receipt .stamp{transform:rotate(-5deg);transform-origin:190px 77px}
+.js .feedback.in .stamp{animation:stamp .68s var(--ease) .35s both}
+@keyframes stamp{0%{opacity:0;transform:scale(1.24) rotate(-5deg)}56%{opacity:1;transform:scale(.97) rotate(-5deg)}100%{transform:rotate(-5deg)}}
 
-/* feature rows divided by rules */
-.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:clamp(36px,5vw,56px);border-top:1px solid var(--line)}
-.dark .feats{border-color:var(--line-d)}
-.feat{padding:clamp(26px,3vw,42px) clamp(0px,2vw,32px) clamp(26px,3vw,42px) 0;display:grid;gap:12px;align-content:start;border-bottom:1px solid var(--line)}
-.feat+.feat{padding-left:clamp(22px,3vw,42px);border-left:1px solid var(--line)}
-.dark .feat{border-color:var(--line-d)}
-.feat p{color:var(--mute);max-width:46ch}
-.dark .feat p{color:#a1a1a6}
-.feat p b{color:var(--ink);font-weight:600}
-.dark .feat p b{color:var(--paper-d)}
-.feat svg{width:100%;height:auto;display:block;margin-top:10px}
-.note{--cut:14px;margin-top:24px;padding:20px 26px;background:#fff;color:var(--mute);font-size:15px}
-.note b{color:var(--ink);font-weight:600}
+/* Game jam */
+.jam{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(32px,5vw,76px);margin-top:46px}
+.jam h2{font-size:clamp(36px,3.8vw,54px);line-height:1.04;margin-bottom:18px;letter-spacing:-.037em}
+.timing{display:grid;gap:20px;align-content:center}
+.timing figcaption{margin:0;color:var(--ink);font-weight:600;letter-spacing:-.01em}
+.frames{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(3px,.4vw,6px);font-size:13px;font-variant-numeric:tabular-nums;color:var(--mute);text-align:center}
+.frames li::before{content:"";display:block;height:clamp(38px,4.7vw,68px);background:#e8e8ed;margin-bottom:9px}
+.frames .active{color:var(--accent);font-weight:600}
+.frames .active::before{background:var(--accent)}
+.js .in .frames .active::before{animation:hit .72s var(--ease) both;transform-origin:bottom}
+.js .in .frames .active:nth-child(6)::before{animation-delay:.19s}
+.js .in .frames .active:nth-child(10)::before{animation-delay:.38s}
+@keyframes hit{from{transform:scaleY(.5);opacity:.2}to{transform:none;opacity:1}}
+.legend{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.legend::before{content:"";width:10px;height:10px;background:var(--accent)}
 
-/* about */
-.about{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px 64px;align-items:start}
-.about p{font-size:clamp(19px,1.8vw,23px);line-height:1.5;color:#a1a1a6}
-.about p b{color:var(--paper-d);font-weight:600}
-.mail{font-size:15px!important;margin-top:16px}
-footer{background:var(--black);color:var(--soft);font-size:13px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-block:22px;border-top:1px solid var(--line-d)}
+/* About */
+.about{display:grid;grid-template-columns:.94fr 1.06fr;gap:36px 8%;align-items:start}
+.about h2{margin-bottom:28px}
+.about p{font-size:clamp(19px,1.6vw,22px);line-height:1.5;max-width:38ch}
+.about p+p{margin-top:14px}
+.skills>div{display:grid;grid-template-columns:7.8em 1fr;gap:12px;padding-block:19px;border-top:1px solid var(--line)}
+.skills>div:last-child{border-bottom:1px solid var(--line)}
+.skills dt{padding-top:4px}
+.contact{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;padding-top:32px}
+.mail{font-size:clamp(22px,3vw,40px);font-weight:500;letter-spacing:-.035em;line-height:1.2}
+.mail:hover{color:#69b1ff}
+.contact .cta{margin:0}
+footer .wrap{padding-block:24px;border-top:1px solid var(--line);font-size:14px;color:var(--mute);flex-wrap:wrap}
 
-/* reveal, Apple-style easing */
-.js .rv{opacity:0;transform:translateY(36px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
-.js .rv.in{opacity:1;transform:none}
-.js .wipe{clip-path:inset(0 100% 0 0);transition:clip-path 1.4s var(--ease)}
-.js .wipe.in{clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)))}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}.js .wipe{clip-path:none;transition:none}.btn::before,.poster img,.poster svg.bg{transition:none}.soon::before{animation:none}}
-
-@media(max-width:820px){
-  :root{--cut:18px}.poster{--cut:24px}
-  .hero .row,.about,.feats{grid-template-columns:1fr}
-  .feat,.feat+.feat{padding-left:0;padding-right:0;border-left:0}
-  .soon{margin:10px 0 0;vertical-align:middle}
+/* Motion */
+@media(prefers-reduced-motion:no-preference){
+  .js .rv{opacity:0;transform:translateY(25px);transition:opacity .92s var(--ease),transform 1.05s var(--ease)}
+  .js .rv.in{opacity:1;transform:none}
+  .js .hero-copy .rv:nth-child(2),.js .feat:nth-child(2){transition-delay:.09s}
+  .js .feat:nth-child(3){transition-delay:.16s}
+  .js .wipe{clip-path:inset(0 100% 0 0);transition:clip-path 1.25s var(--ease) .1s}
+  .js .wipe.in{clip-path:inset(0)}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .shine{display:none}
+}
+@media(max-width:1050px){
+  .hero-grid{grid-template-columns:1fr 1fr;gap:28px}
+  .feat{padding-inline:22px}
+  .about{grid-template-columns:1fr 1.1fr;column-gap:5%}
+  .skills>div{grid-template-columns:1fr;gap:6px}
+}
+@media(max-width:860px){
+  .hero-grid,.head,.jam,.about,.feedback{grid-template-columns:1fr}
+  .hero-grid{gap:40px}
+  .student{margin-top:24px}
+  .intro{max-width:50ch}
+  h1{font-size:clamp(82px,16vw,132px)}
+  .hero-grid h1 span{display:inline}
+  .head{gap:20px}
+  .head p{max-width:54ch}
+  .feats{grid-template-columns:1fr;border:0}
+  .feat,.feat:first-child,.feat:last-child{padding:24px 0 26px;border-top:1px solid var(--line)}
+  .feat:last-child{padding-bottom:0}
+  .feat+.feat{border-left:0}
+  .story:first-child{padding-right:24px}
+  .story:nth-child(2){padding-left:24px}
+  .story h3{min-height:2.26em;text-wrap:pretty}
+  .feedback h3{min-height:0}
+  .feedback p,.jam p{max-width:58ch}
+  .about p{max-width:54ch}
+  .skills>div{grid-template-columns:7.6em 1fr;gap:10px}
+  .contact{padding-top:0}
+  .timing{gap:15px}
+  .jam{margin-top:32px}
+  .poster .peek{width:36px;height:32px}
+}
+@media(max-width:620px){
+  :root{--cut:18px}
+  .wrap{padding-inline:20px}
+  .brand{font-size:16px}
+  nav .links{gap:16px}
+  nav .links a{font-size:13px}
+  .lab{font-size:11px}
+  .topline{align-items:flex-start;flex-wrap:wrap;gap:4px 14px}
+  .topline .lab{font-size:10px;letter-spacing:.065em}
+  .hero-grid h1 span{display:block}
+  h1{font-size:clamp(86px,22vw,115px)}
+  .hero{padding-block:38px 64px}
+  .hero-grid{margin-top:28px;gap:36px}
+  .band{padding-block:64px}
+  .cta{gap:12px}
+  .btn{min-height:48px;padding-inline:20px;font-size:15px}
+  .head{margin-block:28px 36px}
+  .meta{gap:8px 20px;padding-bottom:14px}
+  .studio{gap:8px}
+  .studio .text-link{padding-right:10px}
+  .film,.art{--cut:22px}
+  .play{gap:12px}
+  .play b{font-size:18px}
+  .play small{font-size:10px}
+  .play i{width:44px}
+  .play i::after{border-left-width:12px;border-top-width:8px;border-bottom-width:8px}
+  .release{margin-top:14px}
+  figcaption{font-size:13px;flex-wrap:wrap;gap:6px 16px}
+  .text-link{font-size:14px}
+  .stories{grid-template-columns:1fr;margin-top:26px}
+  .story:first-child,.story:nth-child(2),.feedback{padding:26px 0;border-left:0}
+  .story h3{min-height:0}
+  .feedback{gap:18px;padding-bottom:0}
+  .receipt{max-width:316px}
+  .timing{gap:12px}
+  .skills>div{grid-template-columns:1fr;gap:5px;padding-block:16px}
+  .about h2{margin-bottom:20px}
+  .contact{gap:22px}
+  .contact .cta{width:100%;gap:9px}
+  .contact .btn{padding-inline:14px;min-height:44px;font-size:14px}
+}
+@media(max-width:380px){
+  .wrap{padding-inline:16px}
+  nav .links{gap:10px}
+  .brand{font-size:14px}
+  nav .links a{font-size:12px}
+  .cta .btn{padding-inline:15px}
+  .contact .btn{padding-inline:11px;font-size:13px}
+  .frame .lab{font-size:9px}
+  #tippy h2{font-size:48px}
 }
 </style>
-<script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
-
+<body id="top">
+<svg class="symbols" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="out" viewBox="0 0 16 16">
+    <path d="M3 13 13 3M3.5 3H13v9.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+  </symbol>
+  <symbol id="bee" viewBox="0 0 46 40">
+    <g stroke="#19191d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M13 25C-1 24 1 11 8 15q4 2 7 9m18 1c14-1 12-14 5-10q-4 2-7 9" fill="#d4eaff"/>
+      <path d="M18 16q0-7-6-10m16 10q0-7 6-10" fill="none"/>
+      <g fill="#19191d"><circle cx="11" cy="5" r="1.7"/><circle cx="35" cy="5" r="1.7"/></g>
+      <path d="M9 33v-6a14 14 0 0 1 28 0v6" fill="#ffc047"/>
+      <path d="M14 17q9 5 18 0M11 21q12 5 24 0" fill="none" stroke-width="2.6"/>
+      <path d="M9 34v-4c0-6 7-9 14-9s14 3 14 9v4" fill="#ffce69"/>
+      <path d="M17 27v2m12-2v2" stroke-width="3"/>
+      <path d="M21 30q2 2 4 0" stroke-width="1.3" fill="none"/>
+      <path d="M8 36q0-5 4-5t4 5q0 3-4 3t-4-3m22 0q0-5 4-5t4 5q0 3-4 3t-4-3" fill="#ffce69"/>
+    </g>
+  </symbol>
+</svg>
 <nav aria-label="Main"><div class="wrap">
-  <b>Yunuo Chen</b>
-  <div class="links"><a href="#hive">Hive</a><a href="#tippy">Tippy Cafe</a><a href="#about">About</a></div>
+  <a class="brand" href="#top">Yunuo Chen</a>
+  <div class="links"><a href="#hive">Hive</a><a href="#tippy">Tippy’s Café</a><a href="#about">About</a></div>
 </div></nav>
 
+<main>
 <header class="hero"><div class="wrap">
   <div class="topline rv"><span class="lab acc">Game design · Gameplay programming</span><span class="lab">Seattle, WA</span></div>
-  <h1 class="rv"><span>Yunuo</span><span class="g">Chen.</span></h1>
-  <div class="row">
-    <div class="rv">
-      <p>Computer Science student at the University of Washington. I <b>design puzzles and mini-games</b>, build the gameplay behind them, and turn <b>playtest findings into design changes</b>.</p>
-      <div class="cta">
-        <a class="btn" href="#hive">See my work</a>
-        <a class="btn ghost" href="https://www.youtube.com/watch?v=t77rCLqR4Y0">Watch Hive</a>
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <h1 class="rv">Yunuo <span>Chen.</span></h1>
+      <div class="rv">
+        <p class="student"><span class="long-school">Computer Science</span><span class="short-school">CS</span> student at the University of Washington</p>
+        <p class="intro">I design levels and write gameplay code in Unity and Godot. I like finding ways to give players a clue, whether it’s in a mirror or on a café receipt.</p>
+        <div class="cta">
+          <a class="btn" href="#hive">See my work</a>
+          <a class="watch" href="https://www.youtube.com/watch?v=t77rCLqR4Y0">
+            <span class="btn ghost">Watch Hive</span>
+            <span class="peek" aria-hidden="true"><svg><use href="#bee"/></svg></span>
+          </a>
+        </div>
       </div>
     </div>
-    <div class="frame notch wipe" role="img" aria-label="A code painted backwards on a dark wall reads correctly in a mirror">
+    <div class="wipe">
+    <a class="frame notch" href="#hive" aria-label="Explore Hive’s mirror puzzle. A backwards code on the wall reads correctly in the mirror.">
       <span class="lab">Hive · Mirror puzzle</span>
-      <svg viewBox="0 0 720 420">
+      <svg viewBox="0 0 720 420" aria-hidden="true">
         <defs>
           <radialGradient id="sp" cx=".35" cy=".35" r=".85"><stop offset="0" stop-color="#2a2b30"/><stop offset="1" stop-color="#0b0b0d"/></radialGradient>
           <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4f5a"/><stop offset=".55" stop-color="#1c1e23"/><stop offset="1" stop-color="#2e3139"/></linearGradient>
           <linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <clipPath id="glass"><rect width="260" height="280"/></clipPath>
           <filter id="glow"><feGaussianBlur stdDeviation="8"/></filter>
         </defs>
         <rect width="720" height="420" fill="url(#sp)"/>
         <rect y="346" width="720" height="74" fill="#070708"/>
-        <text font-family="Instrument Sans,-apple-system,Helvetica Neue,Arial,sans-serif" font-weight="700" font-size="104" letter-spacing="-2" fill="#3d3e44" transform="translate(318 236) scale(-1 1)">4729</text>
-        <text x="64" y="292" font-family="Instrument Sans,-apple-system,Helvetica Neue,Arial,sans-serif" font-size="15" fill="#6e6e73">On the wall</text>
+        <text font-family="Instrument Sans,-apple-system,Helvetica Neue,Arial,sans-serif" font-weight="700" font-size="104" letter-spacing="-2" fill="#61626c" transform="translate(318 236) scale(-1 1)">4729</text>
+        <text x="198" y="292" text-anchor="middle" font-family="Instrument Sans,-apple-system,Helvetica Neue,Arial,sans-serif" font-size="21" fill="#a5a5ac">On the wall</text>
         <path d="M330 200 H384" stroke="#f5f5f7" stroke-opacity=".5" stroke-width="2" stroke-dasharray="3 7"/>
         <g transform="translate(396 56)">
           <rect x="-10" y="-10" width="280" height="300" fill="#1a1b1f"/>
           <rect width="260" height="280" fill="url(#gl)"/>
-          <rect id="sw" x="-120" width="96" height="280" fill="url(#sh)" transform="skewX(-12)"/>
+          <g clip-path="url(#glass)"><rect class="shine" width="96" height="280" fill="url(#sh)"/></g>
           <text x="130" y="172" text-anchor="middle" font-family="Instrument Sans,-apple-system,Helvetica Neue,Arial,sans-serif" font-weight="700" font-size="88" letter-spacing="-2" fill="#f5f5f7" filter="url(#glow)" opacity=".35">4729</text>
           <text x="130" y="172" text-anchor="middle" font-family="Instrument Sans,-apple-system,Helvetica Neue,Arial,sans-serif" font-weight="700" font-size="88" letter-spacing="-2" fill="#f5f5f7">4729</text>
         </g>
-        <text x="526" y="384" text-anchor="middle" font-family="Instrument Sans,-apple-system,Helvetica Neue,Arial,sans-serif" font-size="15" fill="#6e6e73">In the mirror</text>
+        <text x="526" y="384" text-anchor="middle" font-family="Instrument Sans,-apple-system,Helvetica Neue,Arial,sans-serif" font-size="21" fill="#a5a5ac">In the mirror</text>
       </svg>
+    </a>
     </div>
   </div>
 </div></header>
 
-<section id="hive" class="band dark" style="margin-top:clamp(80px,11vw,140px)"><div class="wrap">
-  <div class="head rv">
-    <span class="lab acc">Unity · CSE 457 · Team of four · May–Jun 2026</span>
-    <h2>Hive.</h2>
-    <p>A 3D horror escape game built in Unity. To get out, players must find a lock-box code that <b>can only be read in a mirror</b>.</p>
+<section id="hive" class="band dark" aria-labelledby="hive-title"><div class="wrap">
+  <div class="meta rv">
+    <span class="lab acc">Level design · Gameplay programming</span>
+    <span class="lab">Unity · CSE 457 · Team of four · May–Jun 2026</span>
   </div>
-
-  <a class="poster notch rv" href="https://www.youtube.com/watch?v=t77rCLqR4Y0" aria-label="Watch Hive gameplay on YouTube">
-    <svg class="bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs><radialGradient id="pv" cx=".6" cy=".38" r=".7"><stop offset="0" stop-color="#2a2a2e"/><stop offset="1" stop-color="#050506"/></radialGradient></defs>
-      <rect width="1600" height="900" fill="url(#pv)"/>
-      <rect x="1000" y="170" width="300" height="520" fill="#111113"/>
-      <rect x="1020" y="190" width="260" height="500" fill="#fff" opacity=".035"/>
-      <circle cx="1252" cy="450" r="9" fill="#f5f5f7" opacity=".8"/>
-      <rect y="690" width="1600" height="210" fill="#030304"/>
-    </svg>
-    <img src="https://i.ytimg.com/vi/t77rCLqR4Y0/maxresdefault.jpg" alt="" loading="lazy" onerror="this.remove()">
-    <span class="shade"></span>
-    <span class="play"><i></i><span><b>Watch the gameplay</b><small>Opens on YouTube</small></span></span>
+  <div class="head rv">
+    <h2 id="hive-title">Hive.</h2>
+    <p>In this 3D horror escape game, the code to the lockbox is in plain sight. To read it, you have to <strong>turn away from the wall</strong> and look in the mirror.</p>
+  </div>
+  <a class="poster rv" href="https://www.youtube.com/watch?v=t77rCLqR4Y0" aria-label="Watch Hive gameplay on YouTube">
+    <span class="film notch">
+      <img src="https://i.ytimg.com/vi/t77rCLqR4Y0/maxresdefault.jpg" width="1280" height="720" alt="">
+      <span class="shade"></span>
+      <span class="play"><i></i><span><b>Watch the gameplay</b><small>Hive · YouTube</small></span></span>
+    </span>
+    <span class="peek" aria-hidden="true"><svg><use href="#bee"/></svg></span>
   </a>
-
   <div class="feats">
-    <div class="feat rv">
+    <article class="feat rv">
+      <span class="lab">Level design</span>
+      <h3>Between two rooms.</h3>
+      <p>I designed the layouts for <strong>Room 2 and the Escaped Room</strong>, including the corridor that connects them. I set the spacing between the pillars to frame the player’s view down the hall.</p>
+    </article>
+    <article class="feat rv">
       <span class="lab">Puzzle design</span>
       <h3>Read it backwards.</h3>
-      <p>I co-designed the mirror puzzle. A lock-box code is <b>painted backwards on the wall</b>, so players only see it right in the mirror. The box holds the key to the exit.</p>
-    </div>
-    <div class="feat rv">
+      <p>I co-designed the mirror puzzle. We painted the digits backwards on the wall so players could read them in the reflection. The code opens the lockbox holding the exit key.</p>
+    </article>
+    <article class="feat rv">
       <span class="lab">Gameplay programming</span>
-      <h3>The way out.</h3>
-      <p>I built the <b>escape trigger zone</b> and the <b>“You Escaped” ending animation</b> that takes players back to the main menu.</p>
-    </div>
+      <h3>The last step.</h3>
+      <p>I built the trigger at the exit and animated the <strong>“You Escaped”</strong> sequence. Crossing the threshold starts the animation, then returns the player to the main menu.</p>
+    </article>
   </div>
 </div></section>
 
-<section id="tippy" class="band tileband"><div class="wrap">
+<section id="tippy" class="band" aria-labelledby="tippy-title"><div class="wrap">
+  <div class="meta rv">
+    <div class="studio">
+      <a class="text-link" href="https://red-piano-tx9g.squarespace.com/the-team">Sunday Studio <svg aria-hidden="true"><use href="#out"/></svg></a>
+      <span class="lab acc">Gameplay Programmer</span>
+    </div>
+    <span class="lab">Godot · GDScript · Jun 2026 – Present</span>
+  </div>
   <div class="head rv">
-    <span class="lab acc">Sunday Studio · Godot 4.7 · Jun 2026 – Present</span>
-    <h2>Tippy Cafe. <span class="soon">Releasing soon</span></h2>
-    <p>A 3D cafe management game in development for a February 2027 Steam release. Role: <b>Gameplay Programmer</b>, covering playtesting, mini-game design and bug fixing.</p>
+    <div>
+      <h2 id="tippy-title">Tippy’s Café.</h2>
+      <span class="release lab">Planned for Steam · February 2027</span>
+    </div>
+    <p>You’re out of beans, orders are piling up, and the boss is watching. In this 3D café sim, I design mini-games and build the controls and feedback players rely on mid-shift.</p>
   </div>
-  <div class="feats">
-    <div class="feat rv">
-      <span class="lab">Playtesting</span>
+  <figure class="rv">
+    <a class="art notch" href="https://red-piano-tx9g.squarespace.com/tippys-cafe" aria-label="Visit the official Tippy’s Café game page">
+      <img src="https://images.squarespace-cdn.com/content/v1/6793af3162b9f82d2026fafa/38c25551-f21e-4c35-b54a-7ecda06ef3b1/main+menu.png?format=1500w" width="1500" height="843" loading="lazy" alt="The illustrated Tippy’s Café title screen with Tippy leaping past the barista." onerror="this.parentElement.hidden=true">
+    </a>
+    <figcaption><span>Title screen artwork by Sunday Studio</span><a class="text-link" href="https://red-piano-tx9g.squarespace.com/tippys-cafe">Game page <svg aria-hidden="true"><use href="#out"/></svg></a></figcaption>
+  </figure>
+  <div class="stories">
+    <article class="story rv">
+      <span class="lab acc">Playtesting</span>
       <h3>Day 2 was too hard.</h3>
-      <p>In early builds, new players kept getting caught <b>running in the boss’s moving spotlight</b> and losing money and stars. I flagged it in game test feedback. <b>The team moved the mechanic to a later day.</b></p>
-      <svg viewBox="0 0 460 170" aria-hidden="true">
-        <defs><radialGradient id="cone" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#ffd60a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd60a" stop-opacity="0"/></radialGradient></defs>
-        <path d="M230 10 L146 160 H314Z" fill="url(#cone)"/>
-        <rect x="218" y="0" width="24" height="14" fill="#1d1d1f"/>
-        <g transform="translate(242 112)" stroke="#1d1d1f" stroke-width="6" stroke-linecap="round"><circle r="10" fill="#1d1d1f" stroke="none"/><path d="M-6 12 l-10 22 M6 12 l12 18"/></g>
-        <text x="40" y="76" font-family="Instrument Sans,-apple-system,Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="17" fill="#86868b">− money</text>
-        <text x="350" y="76" font-family="Instrument Sans,-apple-system,Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="17" fill="#86868b">− stars</text>
-      </svg>
-    </div>
-    <div class="feat rv">
-      <span class="lab">Mini-game design</span>
+      <p>New players were still learning the café layout when the boss’s spotlight appeared. They’d run through it and lose money and stars. I flagged the timing in my playtest notes, and <strong>the team moved the spotlight to a later day</strong>.</p>
+    </article>
+    <article class="story rv">
+      <span class="lab acc">Mini-game design</span>
       <h3>Catch the beans.</h3>
-      <p>I pitched and refined a refill mini-game: <b>catch falling coffee beans, dodge the bombs</b>. Every drink uses beans, so empty machines send players back to play again. I fixed its bugs after it was built.</p>
-      <svg viewBox="0 0 460 170" aria-hidden="true">
-        <g fill="#6f4e37">
-          <ellipse cx="150" cy="26" rx="10" ry="15" transform="rotate(-20 150 26)"/>
-          <ellipse cx="230" cy="60" rx="10" ry="15" transform="rotate(18 230 60)"/>
-          <ellipse cx="300" cy="22" rx="10" ry="15" transform="rotate(32 300 22)"/>
-          <ellipse cx="195" cy="98" rx="10" ry="15" transform="rotate(-8 195 98)"/>
+      <p>Is one more bean worth chasing if a bomb is falling beside it? I pitched and refined a mini-game where players steer a cup to refill the coffee machine. I also added <strong>arrow key support alongside WASD</strong> so either hand can steer.</p>
+    </article>
+    <article class="story feedback rv">
+      <div>
+        <span class="lab acc">Gameplay programming</span>
+        <h3>Did I get the order right?</h3>
+        <p>Even with the characters reacting, some players thought they’d made the right drink. I added a <strong>“wrong drink”</strong> stamp to the receipt, right where they pick ingredients. It pops up on a mistake and fades as they try again.</p>
+      </div>
+      <svg class="receipt" viewBox="0 0 380 192" aria-hidden="true">
+        <g transform="rotate(3 190 96)">
+          <path fill="#e1e1e5" d="M61 24h268v161l-10-5-10 5-10-5-10 5-10-5-10 5-10-5-10 5-10-5-10 5-10-5-10 5-10-5-10 5-10-5-10 5-10-5-10 5-10-5-10 5-10-5-10 5-10-5-10 5-10-5-10 5-8-4z"/>
+          <path fill="#fff" d="M56 16h268v161l-10-5-10 5-10-5-10 5-10-5-10 5-10-5-10 5-10-5-10 5-10-5-10 5-10-5-10 5-10-5-10 5-10-5-10 5-10-5-10 5-10-5-10 5-10-5-10 5-10-5-10 5-8-4z"/>
+          <text x="190" y="46" font-family="monospace" font-size="12" fill="#55555a" text-anchor="middle" letter-spacing="2">ICED ALMOND CHAI TEA</text>
+          <path d="M76 60H304M76 126H304" fill="none" stroke="#adadb2" stroke-dasharray="4 5"/>
+          <path d="M78 145h92m99 0h32" stroke="#dedee2" stroke-width="5"/>
         </g>
-        <g transform="translate(352 84)"><circle r="16" fill="#1d1d1f"/><path d="M0 -16 v-8" stroke="#1d1d1f" stroke-width="4" stroke-linecap="round"/><circle cy="-27" r="4" fill="#ff9f0a"/></g>
-        <path d="M160 128 h140 l-12 38 h-116z" fill="#1d1d1f"/>
+        <g class="stamp">
+          <text x="190" y="106" text-anchor="middle" fill="#a52a2a" font-family="'Courier New',monospace" font-weight="700" font-size="34" letter-spacing="-2">wrong drink</text>
+        </g>
       </svg>
-    </div>
-  </div>
-  <p class="note notch rv"><b>Coming to Steam in February 2027.</b> The game is unreleased, so gameplay footage and screenshots will be added after launch.</p>
-</div></section>
-
-<section class="band" style="padding-block:clamp(64px,8vw,100px)"><div class="wrap">
-  <div class="feats" style="margin-top:0;border-top-color:var(--ink);grid-template-columns:1fr">
-    <div class="feat rv">
-      <span class="lab acc">Sunday Studio · Internal game jam</span>
-      <h3>2D fighting prototype.</h3>
-      <p>Wrote the keyboard controls for character movement and attacks in Godot.</p>
-    </div>
+    </article>
   </div>
 </div></section>
 
-<section id="about" class="band dark"><div class="wrap about">
-  <h2 class="rv">About.</h2>
+<section class="band" id="prototype" aria-labelledby="jam-title"><div class="wrap">
+  <div class="meta rv">
+    <span class="lab acc">Sunday Studio · Internal game jam</span>
+    <span class="lab">Godot · In development</span>
+  </div>
+  <div class="jam">
+    <div class="rv">
+      <h2 id="jam-title">2D fighting prototype.</h2>
+      <p>I’m building the movement and attack controls for a 2D fighter. I tied hit detection to three frames of a single attack. When a hit lands, <strong>both characters freeze for 50 milliseconds</strong> to give the impact weight.</p>
+    </div>
+    <figure class="timing rv">
+      <figcaption><span>Attack timing</span><span class="lab">12 frames</span></figcaption>
+      <ol class="frames" aria-label="Animation frame indices. Hit detection runs on frames 1, 5 and 9." start="0">
+        <li>0</li><li class="active">1</li><li>2</li><li>3</li>
+        <li>4</li><li class="active">5</li><li>6</li><li>7</li>
+        <li>8</li><li class="active">9</li><li>10</li><li>11</li>
+      </ol>
+      <div class="legend">Frames that check for a hit</div>
+    </figure>
+  </div>
+</div></section>
+
+<section id="about" class="band dark" aria-labelledby="about-title"><div class="wrap about">
   <div class="rv">
-    <p>Computer Science junior at the <b>University of Washington</b>, graduating Spring 2028. I work in <b>Godot, Unity, C#, GDScript and Python</b>, and I’ve been playing <b>Hearthstone</b> since middle school. Native in Chinese and English.</p>
+    <h2 id="about-title">About.</h2>
+    <p>I’m based in Seattle and graduate from the <strong>University of Washington</strong> in spring 2028. I’m looking for an internship in game design or gameplay programming.</p>
+    <p>I’ve been playing <strong>Hearthstone</strong> since middle school. I still think about the turns I could have played differently.</p>
+  </div>
+  <dl class="skills rv">
+    <div><dt class="lab">Game design</dt><dd>Level layouts, puzzles, mini-games and playtesting</dd></div>
+    <div><dt class="lab">Programming</dt><dd>Gameplay systems, character controls and UI feedback</dd></div>
+    <div><dt class="lab">Tools</dt><dd>Godot, Unity, GDScript, C# and Python</dd></div>
+    <div><dt class="lab">Languages</dt><dd>English and Chinese, both native</dd></div>
+  </dl>
+  <div class="contact rv">
+    <a class="mail" href="mailto:yunuoc30@gmail.com">yunuoc30@gmail.com</a>
     <div class="cta">
       <a class="btn" href="mailto:yunuoc30@gmail.com">Email me</a>
       <a class="btn ghost" href="https://www.linkedin.com/in/yunuo-chen-21b310390">LinkedIn</a>
       <a class="btn ghost" href="https://github.com/Cyn30">GitHub</a>
     </div>
-    <p class="mail">yunuoc30@gmail.com</p>
   </div>
 </div></section>
-
-<footer><div class="wrap"><span>© 2026 Yunuo Chen</span><span>Open to game design and gameplay programming internships</span></div></footer>
+</main>
+<footer class="dark"><div class="wrap"><span>© 2026 Yunuo Chen</span><a href="#top">Back to top ↑</a></div></footer>
 
 <script>
-{
-  const els=document.querySelectorAll('.rv,.wipe');
-  if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'))}
-  else{
-    const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px',threshold:.06});
-    els.forEach(e=>io.observe(e));
-  }
-  const sw=document.getElementById('sw');
-  if(sw&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    let t0=0;const run=t=>{if(!t0)t0=t;const p=((t-t0)%5600)/5600;sw.setAttribute('x',String(-120+p*500));requestAnimationFrame(run)};requestAnimationFrame(run);
-  }
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const reveal = new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue
+      entry.target.classList.add('in')
+      observer.unobserve(entry.target)
+    }
+  }, { rootMargin: '0px 0px -3% 0px' })
+
+  document.querySelectorAll('.rv, .wipe').forEach(element => reveal.observe(element))
+  document.documentElement.classList.add('js')
 }
 </script>
 </body>
