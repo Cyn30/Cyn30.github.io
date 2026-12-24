@@ -784,14 +784,6 @@ figcaption {
 .mail:hover {
   color: var(--accent);
 }
-.contact .discord {
-  margin-top: 8px;
-  font-size: 16px;
-}
-.discord strong {
-  margin-left: 6px;
-  user-select: all;
-}
 .contact .cta {
   margin: 0;
 }
