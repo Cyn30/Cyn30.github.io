@@ -55,6 +55,7 @@
         <div class="links">
           <a href="#hive">Hive</a>
           <a href="#tippy">Tippy’s Café</a>
+          <a href="#thunder" aria-label="Hall of Falling Thunder">Thunder</a>
           <a href="#about">About</a>
         </div>
       </div>
@@ -336,6 +337,74 @@
         </div>
       </section>
 
+      <section id="thunder" class="band dark" aria-labelledby="thunder-title">
+        <div class="wrap">
+          <div class="meta reveal">
+            <span class="label accent">Level design · Gameplay programming</span>
+            <span class="label">Unity · C# · Single player</span>
+          </div>
+          <div class="head reveal">
+            <h2 id="thunder-title">Hall of Falling Thunder.</h2>
+            <p>
+              In the courtyard, you aim lightning at three statues to open a well.
+              Down below, two statues <strong>turn that lightning on the guardian</strong>.
+              Now you have to be close enough to hit it when its shield drops.
+            </p>
+          </div>
+          <a class="poster reveal" href="https://youtu.be/tVA27zdwk84"
+             aria-label="Play Hall of Falling Thunder with English subtitles, 6 minutes 40 seconds">
+            <span class="film notch">
+              <img src="thunder-guardian.png" width="1672" height="941" loading="lazy"
+                   alt="Two beams of lightning converge on the guardian in the underground hall." />
+              <span class="shade"></span>
+              <span class="play">
+                <i></i>
+                <span>
+                  <b>Watch the walkthrough</b>
+                  <small>6:41 · English subtitles</small>
+                </span>
+              </span>
+            </span>
+          </a>
+          <div class="cta reveal">
+            <a class="text-link" href="https://github.com/Cyn30/Hall-of-Falling-Thunder">
+              Design notes &amp; code on GitHub
+              <svg aria-hidden="true"><use href="#out" /></svg>
+            </a>
+            <a class="text-link" href="https://youtu.be/tVA27zdwk84">
+              Watch on YouTube
+              <svg aria-hidden="true"><use href="#out" /></svg>
+            </a>
+          </div>
+          <div class="contributions">
+            <article class="contribution reveal">
+              <span class="label">Level design</span>
+              <h3>Back to the well.</h3>
+              <p>
+                I put the sealed well on the path into the courtyard. Once you light the last statue,
+                three lightning strikes draw your eye back to the well just as the cover opens.
+              </p>
+            </article>
+            <article class="contribution reveal">
+              <span class="label">Encounter design</span>
+              <h3>Which plate goes last?</h3>
+              <p>
+                The four plates work in any order. Finish across the room and you spend most of the
+                <strong>three-second stun</strong> running. I like to save the closest plate for last.
+              </p>
+            </article>
+            <article class="contribution reveal">
+              <span class="label">Gameplay programming</span>
+              <h3>Just retry the jump.</h3>
+              <p>
+                Lining up five rings sets the platforms in motion. I kept the rings in place after a fall
+                so you can get straight back to timing the jump.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <section class="band" id="prototype" aria-labelledby="jam-title">
         <div class="wrap">
           <div class="meta reveal">
@@ -455,6 +524,19 @@
     </footer>
 
     <script>
+      document.querySelector("#thunder .poster").addEventListener("click", (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return
+        event.preventDefault()
+        const player = document.createElement("iframe")
+        player.title = "Hall of Falling Thunder gameplay walkthrough"
+        player.src = "https://www.youtube-nocookie.com/embed/tVA27zdwk84?autoplay=1&playsinline=1"
+        player.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"
+        player.allowFullscreen = true
+        player.referrerPolicy = "strict-origin-when-cross-origin"
+        event.currentTarget.replaceWith(player)
+        player.focus({ preventScroll: true })
+      })
+
       if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
         const reveal = new IntersectionObserver((entries) => {
           for (const { target, isIntersecting, boundingClientRect } of entries) {

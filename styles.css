@@ -1106,3 +1106,24 @@ footer .wrap {
     font-size: 48px;
   }
 }
+
+/* Hall of Falling Thunder */
+#thunder-title {
+  font-size: clamp(42px, 5.3vw, 72px);
+  max-width: 13ch;
+}
+#thunder iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+#thunder .cta {
+  justify-content: space-between;
+  margin-top: 18px;
+}
+@media (max-width: 370px) {
+  nav .links:has(a[href="#thunder"]) {
+    gap: 7px;
+  }
+}
